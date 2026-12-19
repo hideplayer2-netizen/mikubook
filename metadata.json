@@ -1,0 +1,6 @@
+{
+  "name": "하츠네 미쿠 방명록",
+  "description": "로그인 없이 누구나 따뜻한 한 줄 메시지를 남기고 최신순으로 함께 볼 수 있는 심플한 카드형 하츠네 미쿠 방명록입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Shared hardened helper primitives
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function hasNonWhitespace(val) {
+      return val.matches('^[\\s\\S]*\\S[\\s\\S]*$');
+    }
+
+    // Strict schema blueprint matching firebase-blueprint.json (Post)
+    function isValidPost(data) {
+      return data.keys().hasAll(['title', 'author', 'content', 'createdAt'])
+        && data.keys().hasOnly(['title', 'author', 'content', 'createdAt'])
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 80
+        && hasNonWhitespace(data.title)
+        && data.author is string
+        && data.author.size() >= 1
+        && data.author.size() <= 30
+        && hasNonWhitespace(data.author)
+        && data.content is string
+        && data.content.size() >= 1
+        && data.content.size() <= 3000
+        && hasNonWhitespace(data.content)
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // Public, login-free, append-only bulletin board posts (no PII stored)
+    match /posts/{postId} {
+      allow get: if isValidId(postId);
+      allow list: if request.query.limit <= 100;
+      allow create: if isValidId(postId)
+        && isValidPost(incoming());
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

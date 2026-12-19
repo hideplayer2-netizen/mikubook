@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "IBM Plex Sans KR", sans-serif;
+  --font-sans: "IBM Plex Sans KR", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-miku-50: #effaf9;
+  --color-miku-100: #d9f3f1;
+  --color-miku-200: #b2e6e2;
+  --color-miku-400: #39c5bb;
+  --color-miku-600: #0f857d;
+  --color-miku-700: #0c6e68;
+  --color-miku-800: #0a5753;
+
+  --color-canvas: #f5f9f9;
+  --color-surface: #ffffff;
+  --color-ink: #132122;
+  --color-ink-muted: #506567;
+  --color-line: #dce6e6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: #b2e6e2;
+    color: #0a3c39;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-enter {
+  animation: card-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-card-enter {
+    animation: none;
+  }
+}

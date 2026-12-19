@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "Post": {
+      "title": "Post",
+      "description": "A public bulletin board post stored without requiring login.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+          "description": "Single-line title of the post."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+          "description": "Display name entered by the post author."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000,
+          "pattern": "^[\\s\\S]*\\S[\\s\\S]*$",
+          "description": "Full multi-line body content of the post."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned Firestore creation timestamp (validated against request.time)."
+        }
+      },
+      "required": ["title", "author", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Public append-only collection of bulletin board posts ordered newest first by createdAt."
+    }
+  }
+}
